@@ -208,13 +208,14 @@ stop the process. With `enableOfflineQueue: false`, unflushed events are dropped
 Pre-existing data makes "data exists" meaningless. Use a UNIQUE per-run marker
 event name, for example `run_<unix_ts>_<random>`, and check that a row with that
 exact name landed today. `framedash query` needs a project id
-(`--project-id <id>` or `FRAMEDASH_PROJECT_ID`) and a key with the `data:admin`
-scope (an ingest `events:write` key cannot read), following the query-cookbook
-skill. If you do not know the project id, run `framedash projects list` to print
-each accessible project's id:
+(`--project-id <id>` or `FRAMEDASH_PROJECT_ID`) and a key with the `query:read`
+scope (the dashboard's "Read-only + SQL" preset; an ingest `events:write` key
+cannot read, and a `data:admin` key also works but can export and erase, so do
+not use one here), following the query-cookbook skill. If you do not know the
+project id, run `framedash projects list` to print each accessible project's id:
 
 ```bash
-framedash query --api-key-file full.key --project-id <project-uuid> \
+framedash query --api-key-file sql-read.key --project-id <project-uuid> \
   "SELECT count() FROM events \
    WHERE event_name = 'run_1720000000_ab12' AND timestamp >= today()"
 ```

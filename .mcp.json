@@ -2,7 +2,7 @@
 	"mcpServers": {
 		"framedash": {
 			"command": "npx",
-			"args": ["-y", "@framedash/mcp-server"],
+			"args": ["-y", "@framedash/mcp-server@0.2"],
 			"env": {
 				"FRAMEDASH_API_KEY": "${FRAMEDASH_API_KEY}",
 				"FRAMEDASH_PROJECT_ID": "${FRAMEDASH_PROJECT_ID:-}",

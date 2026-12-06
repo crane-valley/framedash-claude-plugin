@@ -68,7 +68,7 @@ What each part does:
 - `--command-timeout <s>` bounds the launched process (default 1800s, `0`
   disables). On timeout the whole process tree is killed and the run fails
   WITHOUT gating, so a non-self-quitting build cannot hang CI forever.
-- Ingest wait: `--ingest-timeout <s>` (default 180) and `--poll-interval <s>`
+- Ingest wait: `--ingest-timeout <s>` (default 300) and `--poll-interval <s>`
   (default 5) control how long the CLI waits for the build's perf-event count to
   grow past its pre-run value. `--skip-wait` skips the wait (e.g. the SDK
   flushed synchronously).
@@ -105,9 +105,10 @@ accepts the same `--metric`, `--threshold`, `--days`, `--map`, `--platform`, and
 ## Interpret the comparison
 
 Use the analytics-read-only `builds` and `perf-diff` commands above when raw SQL
-is unavailable; do not request `data:admin` merely to compare builds. Report the
-build IDs, time window, map/platform filters, metric and units, and the number of
-samples and sessions for each side. P50 summarizes the selected build population,
+is unavailable; do not request `query:read` or `data:admin` merely to compare
+builds. Report the build IDs, time window, map/platform filters, metric and
+units, and the number of samples and sessions for each side. P50 summarizes the
+selected build population,
 not necessarily the active episode: waiting or unrelated sessions can dominate
 it. A single session or a small sample does not establish statistical certainty.
 Treat null or missing metrics as unknown, not zero or a passing measurement.
@@ -145,7 +146,7 @@ jobs:
           gate_key="$(mktemp)"
           trap 'rm -f "$gate_key"' EXIT
           printf '%s' "$FRAMEDASH_GATE_KEY" > "$gate_key"
-          npx -y @framedash/cli run-profile-test \
+          npx -y @framedash/cli@0.2.3 run-profile-test \
             --command "./Build/Game.sh -nullrhi -ExecCmds='Automation RunTest Perf'" \
             --scenario ci \
             --build-id "${GITHUB_SHA}-${GITHUB_RUN_ID}" \

@@ -17,7 +17,7 @@ through the MCP tools.
 
 ## Step 1 -- Check npx is available
 
-The MCP server requires Node.js 22 or later and runs via `npx -y @framedash/mcp-server`. Confirm Node.js and `npx` are on the
+The MCP server requires Node.js 22 or later and runs via `npx -y @framedash/mcp-server@0.2`. Confirm Node.js and `npx` are on the
 user's PATH:
 
 ```bash
@@ -38,8 +38,9 @@ export FRAMEDASH_API_KEY="fd_..."   # run this yourself; do not share the value
 ```
 
 The key needs the `analytics:read` scope; the raw `query` tool additionally
-requires `data:admin`. Keys are created (and their value shown only once) in the
-Framedash dashboard.
+requires `query:read` (the "Read-only + SQL" preset issues both). A `data:admin`
+key also passes, but it can export and erase data, so do not use one here. Keys
+are created (and their value shown only once) in the Framedash dashboard.
 
 To check that a key is present WITHOUT revealing it, you may confirm only that
 the variable is non-empty. Use the check that matches the user's shell:

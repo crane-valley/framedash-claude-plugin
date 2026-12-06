@@ -7,6 +7,8 @@ description: Use the Framedash CLI (@framedash/cli, bin `framedash`) for auth ve
 
 `@framedash/cli` (binary `framedash`) drives Framedash from a shell, CI, or a
 coding agent. Install with `npx -y @framedash/cli <command>` or a global install.
+In CI, pin an exact version (for example `npx -y @framedash/cli@0.2.3 <command>`)
+so a new release never runs with your secrets unreviewed.
 
 ## Commands
 
@@ -33,7 +35,7 @@ Run `framedash <command> --help` for per-command flags.
 
 | Variable | Meaning |
 |----------|---------|
-| `FRAMEDASH_API_KEY` | API key (`analytics:read`; `query` needs `data:admin` too) |
+| `FRAMEDASH_API_KEY` | API key (`analytics:read`; `query` needs `query:read` too) |
 | `FRAMEDASH_PROJECT_ID` | Default project UUID for project-scoped commands |
 | `FRAMEDASH_BASE_URL` | API base URL (default `https://app.framedash.dev`) |
 | `FRAMEDASH_FORMAT` | Default output format: `json`, `table`, or `csv` |
@@ -56,10 +58,16 @@ the task requires:
   `builds`, `perf-diff`, `status`, and listing `alerts` / `maps` / `content`.
 - **`resources:write`** -- mutating resources: `alerts` create/update/delete,
   `maps` delete, `map-capture` uploads, and `content` import.
-- **`data:admin`** -- `query` (raw SQL) and data export/erase operations.
+- **`query:read`** -- `query` (raw SQL, read-only). The dashboard's
+  "Read-only + SQL" preset issues `analytics:read` + `query:read`.
+- **`data:admin`** -- data export and erase operations. It also authorizes
+  `query`, but do not use it for that.
 
 A single key can carry multiple scopes; a read-only integration should stay on
-`analytics:read` alone.
+`analytics:read` alone. For SQL from an agent or a CI job, use a `query:read`
+key and keep `data:admin` keys for export and erase: query results contain text
+written by game clients, and a key that can only read cannot be turned into an
+erase by anything that text says.
 
 ## API-key handling (best practice)
 

@@ -24,9 +24,11 @@ bundles:
 ## Prerequisites
 
 - Node.js with `npx` available on your `PATH` (the MCP server runs via
-  `npx -y @framedash/mcp-server`).
+  `npx -y @framedash/mcp-server@0.2`).
 - A Framedash API key with the `analytics:read` scope (the raw `query` tool
-  additionally needs `data:admin`). Create one in the Framedash dashboard.
+  additionally needs `query:read`; the "Read-only + SQL" preset issues both).
+  Create one in the Framedash dashboard. A `data:admin` key also works for
+  `query`, but it can export and erase data, so do not give one to an agent.
 
 ## Install
 
@@ -52,7 +54,7 @@ the session so the MCP server picks up the environment.
 If you only want the MCP tools without the plugin, register the server directly:
 
 ```bash
-claude mcp add framedash -- npx -y @framedash/mcp-server
+claude mcp add framedash -- npx -y @framedash/mcp-server@0.2
 ```
 
 The server reads `FRAMEDASH_API_KEY` (required), `FRAMEDASH_PROJECT_ID`
